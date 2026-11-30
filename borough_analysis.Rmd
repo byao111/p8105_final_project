@@ -20,10 +20,12 @@ knitr::opts_chunk$set(
 theme_set(theme_minimal(base_size = 12))
 ```
 
+```{=html}
 <style>
 .main-container { max-width: 1100px; }
 .leaflet { width: 100% !important; background: #eaf1f5; }
 </style>
+```
 
 ## Methods
 
@@ -346,5 +348,7 @@ Restaurants can contribute repeated inspections, and poorer outcomes may trigger
 - [NYC Department of City Planning borough boundaries (26c)](https://data.cityofnewyork.us/d/gthc-hcne). The local display file was simplified with a 100-foot tolerance in EPSG:2263, then transformed to WGS84; it is not used for spatial classification.
 
 - [DOHMH inspection dataset and attached data dictionary](https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data).
+
 - [DOHMH guidance: identifying gradable inspections and interpreting grades](https://data.cityofnewyork.us/api/views/43nn-pn8j/files/0658bb14-1b0a-4fc6-b389-d42ae6e9d3be?download=true).
+
 - [P8105 final project](https://p8105.com/final_project.html) and [style rubric](https://p8105.com/homework_style_rubric.html).
