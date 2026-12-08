@@ -1,5 +1,5 @@
 ---
-title: "Violation Patterns and Statistical Analysis"
+title: "Violation Patterns and Severity Analysis"
 author: "Zimu Guan"
 date: "2026-12-08"
 output: html_document
@@ -271,6 +271,10 @@ ggplot(
   theme_minimal(base_size = 12)
 ```
 
+
+The most frequently recorded violation was code 10F (non-food contact surface maintenance), accounting for `r scales::comma(violation_frequency$n[violation_frequency$violation_code == "10F"])` records, followed by code 08A (pest harborage conditions; `r scales::comma(violation_frequency$n[violation_frequency$violation_code == "08A"])` records) and code 06C (contamination protection; `r scales::comma(violation_frequency$n[violation_frequency$violation_code == "06C"])` records). These findings highlight the prominence of facility maintenance, pest control, and contamination prevention issues. Frequencies represent recorded violations rather than unique restaurants.
+
+
 # Critical Violation Analysis
 
 ## Distribution of Violation Severity
@@ -334,6 +338,9 @@ ggplot(
   theme_minimal(base_size = 12)
 ```
 
+Among `r scales::comma(sum(severity_summary$n))` recorded violations, `r sprintf("%.2f", severity_summary$percentage[severity_summary$critical_flag == "Critical"])`% were classified as critical, `r sprintf("%.2f", severity_summary$percentage[severity_summary$critical_flag == "Not Critical"])`% as non-critical, and `r sprintf("%.2f", severity_summary$percentage[severity_summary$critical_flag == "Not Applicable"])`% as not applicable. These percentages describe individual violation records rather than inspections.
+
+
 ```{r, echo=FALSE}
 # Summarize critical violations at the inspection level
 inspection_severity =
@@ -377,6 +384,9 @@ inspection_severity |>
     caption = "Inspection-level Violation Summary"
   )
 ```
+
+At the inspection level, `r sprintf("%.2f", inspection_severity$pct_with_critical)`% of inspections recorded at least one critical violation, with an average of `r sprintf("%.2f", inspection_severity$mean_critical_count)` critical violations per inspection.
+
 
 ## Distribution of Critical Violations per Inspection
 
@@ -441,6 +451,8 @@ ggplot(
   theme_minimal(base_size = 12)
 ```
 
+
+The distribution of critical violations per inspection was right-skewed. Recording one critical violation was the most common outcome, accounting for `r sprintf("%.2f", critical_count_distribution$percentage[critical_count_distribution$critical_count == 1])`% of inspections, while `r sprintf("%.2f", critical_count_distribution$percentage[critical_count_distribution$critical_count == 0])`% recorded none. The mean number of critical violations per inspection was `r sprintf("%.2f", inspection_severity$mean_critical_count)`, compared with a median of `r sprintf("%.0f", inspection_severity$median_critical_count)`. Higher counts were progressively less common, and counts of eight or more were grouped for visualization.
 
 
 
