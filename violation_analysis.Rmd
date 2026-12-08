@@ -1,0 +1,273 @@
+---
+title: "Violation Patterns and Statistical Analysis"
+author: "Zimu Guan"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(janitor)
+
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+```{r data preparation, include=FALSE}
+# Import cleaned datasets
+inspection_data =
+  read_csv("data/inspection_final.csv", show_col_types = FALSE)
+
+violation_data =
+  read_csv("data/violation_final.csv", show_col_types = FALSE)
+```
+
+```{r, include=FALSE}
+# Check dataset dimensions
+dim(inspection_data)
+dim(violation_data)
+
+# Examine variable names and types
+glimpse(inspection_data)
+glimpse(violation_data)
+```
+
+```{r, include=FALSE}
+# Examine critical violation categories
+violation_data |>
+  count(critical_flag, sort = TRUE)
+
+# Summarize violation counts per inspection
+inspection_data |>
+  summarize(
+    n_inspections = n(),
+    min_violations = min(violation_count, na.rm = TRUE),
+    max_violations = max(violation_count, na.rm = TRUE),
+    min_critical = min(critical_count, na.rm = TRUE),
+    max_critical = max(critical_count, na.rm = TRUE),
+    missing_violations = sum(is.na(violation_count)),
+    missing_critical = sum(is.na(critical_count))
+  )
+```
+
+```{r, include=FALSE}
+# Check uniqueness of inspection identifiers
+inspection_data |>
+  count(camis, inspection_date, inspection_type) |>
+  summarize(
+    total_keys = n(),
+    duplicated_keys = sum(n > 1),
+    max_repeats = max(n)
+  )
+
+# Check missing violation codes
+violation_data |>
+  summarize(
+    total_records = n(),
+    missing_codes = sum(is.na(violation_code)),
+    missing_descriptions = sum(is.na(violation_description))
+  )
+
+# Check consistency of violation counts
+inspection_data |>
+  summarize(
+    total_violations = sum(violation_count),
+    total_critical = sum(critical_count),
+    inspections_with_violations = sum(violation_count > 0),
+    inspections_with_critical = sum(critical_count > 0)
+  )
+```
+
+# Data Validation
+
+```{r preliminary-validation, include=FALSE}
+# Check dataset dimensions and structures
+dim(inspection_data)
+dim(violation_data)
+
+glimpse(inspection_data)
+glimpse(violation_data)
+
+# Check uniqueness of inspection identifiers
+inspection_data |>
+  count(camis, inspection_date, inspection_type) |>
+  summarize(
+    total_keys = n(),
+    duplicated_keys = sum(n > 1),
+    max_repeats = max(n)
+  )
+
+# Check missing violation codes and descriptions
+violation_data |>
+  summarize(
+    total_records = n(),
+    missing_codes = sum(is.na(violation_code)),
+    missing_descriptions = sum(is.na(violation_description))
+  )
+
+# Check critical violation categories
+violation_data |>
+  count(critical_flag, sort = TRUE)
+
+# Check violation counts per inspection
+inspection_data |>
+  summarize(
+    n_inspections = n(),
+    min_violations = min(violation_count, na.rm = TRUE),
+    max_violations = max(violation_count, na.rm = TRUE),
+    min_critical = min(critical_count, na.rm = TRUE),
+    max_critical = max(critical_count, na.rm = TRUE),
+    missing_violations = sum(is.na(violation_count)),
+    missing_critical = sum(is.na(critical_count))
+  )
+
+# Check consistency of violation counts
+inspection_data |>
+  summarize(
+    total_violations = sum(violation_count),
+    total_critical = sum(critical_count),
+    inspections_with_violations = sum(violation_count > 0),
+    inspections_with_critical = sum(critical_count > 0)
+  )
+```
+
+
+## Violation Code Descriptions
+
+The original violation descriptions are retained to verify the meaning of each code. When a code has multiple descriptions, all distinct descriptions are displayed.
+
+```{r violation-description-validation, echo=FALSE}
+# Identify the 10 most frequent violation codes
+top_codes =
+  violation_data |>
+  count(violation_code, sort = TRUE) |>
+  slice_head(n = 10) |>
+  pull(violation_code)
+
+# Retrieve original descriptions for the top 10 codes
+violation_descriptions =
+  violation_data |>
+  filter(violation_code %in% top_codes) |>
+  count(
+    violation_code,
+    violation_description,
+    name = "n_records"
+  ) |>
+  arrange(violation_code, desc(n_records))
+
+# Display original descriptions and their frequencies
+knitr::kable(
+  violation_descriptions,
+  col.names = c(
+    "Violation Code",
+    "Original Description",
+    "Records"
+  ),
+  caption = "Original Descriptions of the 10 Most Frequent Violation Codes"
+)
+```
+
+
+# Violation Frequency Analysis
+
+## Most Common Violations
+
+```{r violation-frequency, echo=FALSE}
+# Count recorded violations by code
+violation_frequency =
+  violation_data |>
+  count(violation_code, name = "n", sort = TRUE)
+
+# Select the most frequent description for each code
+main_descriptions =
+  violation_data |>
+  count(
+    violation_code,
+    violation_description,
+    name = "n_description"
+  ) |>
+  group_by(violation_code) |>
+  slice_max(
+    order_by = n_description,
+    n = 1,
+    with_ties = FALSE
+  ) |>
+  ungroup() |>
+  select(
+    violation_code,
+    description = violation_description
+  )
+
+# Combine counts with representative descriptions
+violation_frequency =
+  violation_frequency |>
+  left_join(
+    main_descriptions,
+    by = "violation_code"
+  )
+
+# Display the top 10 violation frequencies
+violation_frequency |>
+  slice_head(n = 10) |>
+  select(violation_code, n) |>
+  knitr::kable(
+    col.names = c(
+      "Violation Code",
+      "Number of Records"
+    ),
+    caption = "Top 10 Most Frequently Recorded Violations"
+  )
+```
+
+
+## Visualization of the Top 10 Violations
+
+The following chart presents the ten most frequently recorded violation codes. Shortened labels are used for readability, while the original descriptions are provided above.
+
+```{r top-violations-plot, echo=FALSE, fig.width=11, fig.height=6}
+# Shortened labels for visualization
+violation_labels = c(
+  "10F" = "Non-food Surface Maintenance",
+  "08A" = "Pest Harborage Conditions",
+  "06C" = "Contamination Protection",
+  "10B" = "Plumbing and Drainage Issues",
+  "02G" = "Improper Cold Holding",
+  "06D" = "Food Contact Surface Sanitation",
+  "02B" = "Improper Hot Holding",
+  "04L" = "Evidence of Mice",
+  "04N" = "Filth Flies",
+  "10G" = "Dishwashing and Sanitization"
+)
+
+# Prepare top 10 violations for plotting
+top_violations =
+  violation_frequency |>
+  slice_head(n = 10) |>
+  mutate(
+    label = paste0(
+      violation_code,
+      " — ",
+      violation_labels[violation_code]
+    )
+  )
+
+# Create horizontal bar chart
+ggplot(
+  top_violations,
+  aes(x = reorder(label, n), y = n)
+) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Top 10 Most Common Restaurant Violations in NYC",
+    subtitle = "NYC DOHMH Restaurant Inspections, 2024–2026",
+    x = NULL,
+    y = "Number of Recorded Violations"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
