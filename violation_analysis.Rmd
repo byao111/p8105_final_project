@@ -271,3 +271,178 @@ ggplot(
   theme_minimal(base_size = 12)
 ```
 
+# Critical Violation Analysis
+
+## Distribution of Violation Severity
+
+```{r, echo=FALSE}
+# Summarize recorded violations by severity
+severity_summary =
+  violation_data |>
+  count(critical_flag, name = "n") |>
+  mutate(
+    percentage = 100 * n / sum(n)
+  ) |>
+  arrange(desc(n))
+
+knitr::kable(
+  severity_summary,
+  digits = 2,
+  col.names = c(
+    "Violation Severity",
+    "Number of Records",
+    "Percentage (%)"
+  ),
+  caption = "Distribution of Recorded Violations by Severity"
+)
+```
+
+```{r, echo=FALSE}
+# Visualize the distribution of violation severity
+ggplot(
+  severity_summary,
+  aes(
+    x = reorder(critical_flag, -n),
+    y = percentage,
+    fill = critical_flag
+  )
+) +
+  geom_col(width = 0.65, show.legend = FALSE) +
+  geom_text(
+    aes(label = paste0(round(percentage, 1), "%")),
+    vjust = -0.5,
+    size = 4
+  ) +
+  scale_y_continuous(
+    limits = c(0, 65),
+    breaks = seq(0, 60, 10),
+    labels = function(x) paste0(x, "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Critical" = "#C75B56",
+      "Not Critical" = "#4C88B8",
+      "Not Applicable" = "#A0A0A0"
+    )
+  ) +
+  labs(
+    title = "Distribution of Restaurant Violation Severity",
+    subtitle = "NYC DOHMH Restaurant Inspections, 2024–2026",
+    x = NULL,
+    y = "Percentage of Violation Records"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+```{r, echo=FALSE}
+# Summarize critical violations at the inspection level
+inspection_severity =
+  inspection_data |>
+  summarize(
+    total_inspections = n(),
+    inspections_with_violations = sum(violation_count > 0),
+    inspections_with_critical = sum(critical_count > 0),
+    pct_with_violations =
+      100 * mean(violation_count > 0),
+    pct_with_critical =
+      100 * mean(critical_count > 0),
+    mean_violation_count = mean(violation_count),
+    mean_critical_count = mean(critical_count),
+    median_critical_count = median(critical_count)
+  )
+
+# Display inspection-level summary vertically
+inspection_severity |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Metric",
+    values_to = "Value"
+  ) |>
+  mutate(
+    Metric = recode(
+      Metric,
+      total_inspections = "Total inspections",
+      inspections_with_violations = "Inspections with any violation",
+      inspections_with_critical = "Inspections with critical violations",
+      pct_with_violations = "Inspections with any violation (%)",
+      pct_with_critical = "Inspections with critical violations (%)",
+      mean_violation_count = "Mean violations per inspection",
+      mean_critical_count = "Mean critical violations per inspection",
+      median_critical_count = "Median critical violations per inspection"
+    ),
+    Value = round(Value, 2)
+  ) |>
+  knitr::kable(
+    col.names = c("Metric", "Value"),
+    caption = "Inspection-level Violation Summary"
+  )
+```
+
+## Distribution of Critical Violations per Inspection
+
+```{r, echo=FALSE}
+# Count inspections by number of critical violations
+critical_count_distribution =
+  inspection_data |>
+  count(critical_count, name = "n_inspections") |>
+  mutate(
+    percentage = 100 * n_inspections / sum(n_inspections)
+  ) |>
+  arrange(critical_count)
+
+# Display the distribution
+knitr::kable(
+  critical_count_distribution,
+  digits = 2,
+  col.names = c(
+    "Critical Violations",
+    "Number of Inspections",
+    "Percentage (%)"
+  ),
+  caption = "Distribution of Critical Violations per Inspection"
+)
+```
+
+```{r, echo=FALSE}
+# Group rare high counts for visualization
+critical_count_plot =
+  inspection_data |>
+  mutate(
+    critical_group = if_else(
+      critical_count >= 8,
+      "8+",
+      as.character(critical_count)
+    ),
+    critical_group = factor(
+      critical_group,
+      levels = c(as.character(0:7), "8+")
+    )
+  ) |>
+  count(critical_group, name = "n_inspections") |>
+  mutate(
+    percentage = 100 * n_inspections / sum(n_inspections)
+  )
+
+# Visualize grouped critical violation counts
+ggplot(
+  critical_count_plot,
+  aes(x = critical_group, y = percentage)
+) +
+  geom_col(fill = "steelblue", width = 0.75) +
+  scale_y_continuous(
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "Critical Violations per Restaurant Inspection",
+    subtitle = "NYC DOHMH Restaurant Inspections, 2024–2026",
+    x = "Number of Critical Violations",
+    y = "Percentage of Inspections"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+
+
+
+
+
