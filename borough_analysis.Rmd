@@ -1,0 +1,354 @@
+---
+title: "Restaurant Inspection Outcomes Across NYC Boroughs"
+author: "Zheming Bao (zb2367)"
+output:
+  html_document:
+    toc: true
+    toc_float: false
+    code_folding: hide
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(leaflet)
+
+knitr::opts_chunk$set(
+  echo = TRUE, message = FALSE, warning = FALSE,
+  fig.width = 8, fig.height = 4.8
+)
+theme_set(theme_minimal(base_size = 12))
+```
+
+```{=html}
+<style>
+.main-container { max-width: 1100px; }
+.leaflet { width: 100% !important; background: #eaf1f5; }
+</style>
+```
+
+## Methods
+
+We compared inspection outcomes across NYC's five boroughs using the team's inspection-level data. Each row represents a restaurant–date–inspection type combination. We restricted the analysis to 2024–2026 Cycle and Pre-permit (Operational) initial inspections and re-inspections, a known borough, and a nonmissing, nonnegative score. These are **potentially gradable inspection types**, not a fully verified gradable sample: DOHMH also requires eligible ACTION values, which are absent from the cleaned file. Compliance, reopening, administrative, and other inspection types were excluded.
+
+All three main comparisons use the **same scored inspection cohort within each borough**. Scores are summarized by median and interquartile range (IQR); lower scores indicate fewer violation points. The grade plot retains recorded A/B/C, pending/not-yet-graded codes (N/P/Z), and missing grades. Grades are not inferred from scores. The critical violation rate is the percentage of included inspections with at least one recorded critical violation, not the percentage of violation rows that are critical.
+
+```{r import-data}
+inspection_df = read_csv(
+  "data/inspection_final.csv",
+  col_types = cols(camis = col_character(), zipcode = col_character())
+)
+
+borough_levels = c("Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island")
+inspection_types = c(
+  "Cycle Inspection / Initial Inspection",
+  "Cycle Inspection / Re-inspection",
+  "Pre-permit (Operational) / Initial Inspection",
+  "Pre-permit (Operational) / Re-inspection"
+)
+
+eligible_df = inspection_df |>
+  filter(
+    year(inspection_date) %in% 2024:2026,
+    boro %in% borough_levels,
+    inspection_type %in% inspection_types
+  ) |>
+  mutate(boro = factor(boro, levels = borough_levels))
+
+analysis_df = eligible_df |>
+  filter(!is.na(score), is.finite(score), score >= 0) |>
+  mutate(
+    any_critical = critical_count > 0,
+    grade_group = case_when(
+      grade %in% c("A", "B", "C") ~ grade,
+      grade %in% c("N", "P", "Z") ~ "N / P / Z",
+      is.na(grade) ~ "Missing",
+      TRUE ~ "Other"
+    ),
+    grade_group = factor(
+      grade_group, levels = c("A", "B", "C", "N / P / Z", "Missing", "Other")
+    )
+  )
+```
+
+```{r data-checks}
+stopifnot(
+  nrow(inspection_df) == nrow(distinct(
+    inspection_df, camis, inspection_date, inspection_type
+  )),
+  !anyNA(analysis_df$camis),
+  !anyNA(analysis_df$critical_count),
+  all(analysis_df$critical_count >= 0),
+  all(analysis_df$critical_count <= analysis_df$violation_count),
+  n_distinct(analysis_df$boro) == 5
+)
+
+quality_table = eligible_df |>
+  group_by(boro) |>
+  summarise(
+    eligible_n = n(),
+    missing_score_n = sum(is.na(score)),
+    invalid_score_n = sum(!is.na(score) & (!is.finite(score) | score < 0)),
+    missing_score_pct = 100 * mean(is.na(score)),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  quality_table, digits = 2,
+  col.names = c("Borough", "Eligible types", "Missing score", "Invalid score", "Missing score (%)"),
+  caption = "Score availability before selecting the common analysis cohort."
+)
+```
+
+The input contains `r scales::comma(nrow(inspection_df))` inspections. The common cohort contains `r scales::comma(nrow(analysis_df))` inspections from `r scales::comma(n_distinct(analysis_df$camis))` restaurants, dated `r min(analysis_df$inspection_date)` to `r max(analysis_df$inspection_date)`. Missing scores excluded `r sum(quality_table$missing_score_n)` otherwise eligible inspections. Score completeness was assessed within eligible inspection types, rather than across unrelated inspection programs.
+
+## Borough summary
+
+```{r borough-summary}
+borough_summary = analysis_df |>
+  group_by(boro) |>
+  summarise(
+    inspections = n(),
+    restaurants = n_distinct(camis),
+    median_score = median(score),
+    q1 = quantile(score, 0.25),
+    q3 = quantile(score, 0.75),
+    grade_a_pct = 100 * mean(grade_group == "A"),
+    abc_pct = 100 * mean(grade %in% c("A", "B", "C")),
+    critical_pct = 100 * mean(any_critical),
+    .groups = "drop"
+  )
+
+borough_summary |>
+  mutate(score_iqr = str_c(median_score, " (", q1, "–", q3, ")")) |>
+  select(boro, inspections, restaurants, score_iqr, grade_a_pct, abc_pct, critical_pct) |>
+  knitr::kable(
+    digits = 1,
+    col.names = c("Borough", "Inspections", "Restaurants", "Median (IQR)",
+                  "A (%)", "A/B/C recorded (%)", "Any critical (%)"),
+    caption = "All percentages use the same borough-specific inspection denominator."
+  )
+```
+
+## Inspection scores
+
+```{r score-boxplot}
+score_detail = analysis_df |>
+  group_by(boro) |>
+  summarise(
+    high_score_pct = 100 * mean(score >= 28),
+    above_view = sum(score > 60),
+    .groups = "drop"
+  )
+
+analysis_df |>
+  ggplot(aes(x = score, y = boro)) +
+  geom_vline(xintercept = c(13, 27), linetype = "dashed", color = "grey65") +
+  geom_boxplot(fill = "#7DA7BB", width = 0.55,
+               outlier.alpha = 0.12, outlier.size = 0.6) +
+  geom_label(
+    data = borough_summary,
+    aes(x = 60, label = str_c(median_score, " (", q1, "–", q3, ")")),
+    hjust = 1, size = 3.5, fill = "white", linewidth = 0
+  ) +
+  coord_cartesian(xlim = c(0, 60)) +
+  labs(x = "Inspection score (lower is better)", y = NULL,
+       title = "Same median, different upper quartiles",
+       subtitle = "Labels: median (IQR). Dashed lines: scores 13 and 27.",
+       caption = str_c("View zoomed to 0–60; ", sum(score_detail$above_view),
+                       " scores above 60 remain in all calculations.")) +
+  theme(panel.grid.major.y = element_blank())
+```
+
+The median alone hides differences in the upper part of the score distribution. The next plot compares the share of scores at least 28; these are score bands, not inferred letter grades.
+
+```{r high-score-comparison, fig.height=3.8}
+score_detail |>
+  ggplot(aes(x = high_score_pct, y = fct_reorder(boro, high_score_pct))) +
+  geom_segment(aes(x = 0, xend = high_score_pct, yend = fct_reorder(boro, high_score_pct)),
+               color = "#D7E2E7", linewidth = 1.2) +
+  geom_point(color = "#467D92", size = 3.5) +
+  geom_text(aes(label = sprintf("%.1f%%", high_score_pct)),
+            hjust = -0.25, size = 3.6) +
+  scale_x_continuous(limits = c(0, max(score_detail$high_score_pct) + 5),
+                     labels = function(x) str_c(x, "%")) +
+  labs(x = "Inspections with a score ≥28", y = NULL,
+       title = "Compare the high-score share",
+       caption = "Same inspection cohort and denominator as the main comparisons.") +
+  theme(panel.grid.major.y = element_blank())
+```
+
+## Recorded grade distributions
+
+```{r grade-distribution}
+grade_summary = analysis_df |>
+  count(boro, grade_group) |>
+  group_by(boro) |>
+  mutate(proportion = n / sum(n)) |>
+  ungroup()
+
+grade_summary |>
+  ggplot(aes(x = boro, y = proportion, fill = grade_group)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.65) +
+  geom_text(
+    aes(label = if_else(proportion >= 0.08, scales::percent(proportion, accuracy = 0.1), ""),
+        color = if_else(grade_group == "A", "white", "#172B35")),
+    position = position_stack(vjust = 0.5, reverse = TRUE), size = 3.3
+  ) +
+  scale_color_identity() +
+  coord_flip() +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  scale_fill_manual(values = c(
+    "A" = "#467D92", "B" = "#D2AE60", "C" = "#B56B67",
+    "N / P / Z" = "#A5A0B5", "Missing" = "#D5D5D5", "Other" = "#666666"
+  ), drop = TRUE) +
+  labs(x = NULL, y = "Share of included inspections", fill = "Recorded grade",
+       title = "Recorded A grades make up 54–59% of included inspections",
+       caption = "N = not yet graded; P/Z = pending. Missing grades remain in the denominator.") +
+  theme(legend.position = "bottom", panel.grid.major.x = element_blank())
+```
+
+Initial inspections with scores above 13 generally do not receive an A/B/C grade at that inspection. Restricting to recorded A/B/C would therefore select a different subset. These are inspection records, not the distribution of currently posted restaurant grades.
+
+## Critical violations
+
+```{r critical-rate, fig.height=4}
+city_critical_pct = 100 * mean(analysis_df$any_critical)
+
+borough_summary |>
+  mutate(difference_pp = critical_pct - city_critical_pct) |>
+  ggplot(aes(x = difference_pp, y = fct_reorder(boro, difference_pp))) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_segment(aes(x = 0, xend = difference_pp, yend = fct_reorder(boro, difference_pp)),
+               color = "#B7CCD5", linewidth = 1.4) +
+  geom_point(size = 3.5, color = "#467D92") +
+  geom_text(aes(label = sprintf("%+.1f pp  |  %.1f%%", difference_pp, critical_pct)),
+            nudge_y = 0.24, size = 3.6) +
+  scale_x_continuous(limits = c(-3, 3), breaks = -3:3) +
+  labs(x = "Difference from pooled NYC rate (percentage points)", y = NULL,
+       title = "Borough differences are small: less than 2 percentage points from NYC",
+       subtitle = sprintf("Dashed line: pooled inspection rate of %.1f%%. Labels also show absolute rates.",
+                          city_critical_pct),
+       caption = "NYC baseline is weighted by inspection counts. Points are descriptive, not confidence intervals.") +
+  theme(panel.grid.major.y = element_blank())
+```
+
+This centered comparison makes small differences visible without truncating a bar chart's baseline. It uses the same scored inspections as the other plots.
+
+## Interactive restaurant map
+
+The map uses the latest included inspection per restaurant, not its current posted grade. Same-date ties are resolved alphabetically by inspection type. Coordinates outside a broad NYC bounding box (40.49–40.93 latitude, −74.26 to −73.68 longitude), or missing coordinates, are excluded after selecting the latest record; older locations are not substituted. Colors show score bands, not assigned grades. Use the borough controls to hide or show restaurants; zoom in and click a point for inspection details. Canvas rendering keeps the map responsive without clusters that conceal outcome colors. Scroll-wheel zoom is disabled to make reading the report easier. Borough boundaries and restaurant points are embedded in the HTML, so this map works offline and does not request online map tiles. Street-level basemap detail is intentionally omitted.
+
+```{r restaurant-map}
+# Local DCP boundaries: simplified for display only; not used to classify restaurants.
+borough_map = sf::st_read("data/borough_boundaries_map.geojson", quiet = TRUE)
+stopifnot(nrow(borough_map) == 5)
+
+borough_labels = tibble(
+  boro = c("Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"),
+  longitude = c(-73.86, -73.96, -73.99, -73.80, -74.15),
+  latitude = c(40.87, 40.63, 40.78, 40.73, 40.57)
+)
+
+latest_df = analysis_df |>
+  arrange(camis, desc(inspection_date), inspection_type) |>
+  distinct(camis, .keep_all = TRUE)
+
+map_df = latest_df |>
+  filter(between(latitude, 40.49, 40.93), between(longitude, -74.26, -73.68)) |>
+  mutate(
+    score_band = case_when(
+      score <= 13 ~ "0–13",
+      score <= 27 ~ "14–27",
+      TRUE ~ "28+"
+    ),
+    popup = str_c(
+      "<b>", htmltools::htmlEscape(coalesce(dba, "Name unavailable")), "</b><br>",
+      boro, "<br>Date: ", inspection_date,
+      "<br>Score: ", score, "<br>Recorded grade: ", coalesce(grade, "Missing"),
+      "<br>Critical violations: ", critical_count
+    )
+  )
+
+map_colors = colorFactor(
+  palette = c("#367A91", "#D4AA45", "#B75049"),
+  levels = c("0–13", "14–27", "28+")
+)
+
+leaflet(
+  map_df, width = "100%", height = 540,
+  options = leafletOptions(preferCanvas = TRUE, scrollWheelZoom = FALSE, minZoom = 10)
+) |>
+  addPolygons(
+    data = borough_map, color = "#627B89", weight = 1.3,
+    fillColor = "#F7F7F2", fillOpacity = 1,
+    options = pathOptions(interactive = FALSE)
+  ) |>
+  fitBounds(lng1 = -74.26, lat1 = 40.49, lng2 = -73.68, lat2 = 40.93) |>
+  addCircleMarkers(
+    lng = ~longitude, lat = ~latitude, radius = 3,
+    group = ~as.character(boro),
+    color = ~map_colors(score_band), stroke = FALSE, fillOpacity = 0.65,
+    popup = ~popup
+  ) |>
+  addLabelOnlyMarkers(
+    data = borough_labels, lng = ~longitude, lat = ~latitude, label = ~boro,
+    labelOptions = labelOptions(
+      noHide = TRUE, direction = "center", textOnly = TRUE,
+      style = list("font-weight" = "bold", "font-size" = "13px",
+                   "color" = "#243746", "text-shadow" = "0 0 4px white, 0 0 4px white")
+    )
+  ) |>
+  addControl("Boundaries: NYC Department of City Planning (26c)", position = "bottomright") |>
+  addLayersControl(
+    overlayGroups = borough_levels,
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  addLegend(
+    position = "bottomleft", colors = c("#367A91", "#D4AA45", "#B75049"),
+    labels = c("0–13", "14–27", "28+"), title = "Inspection score"
+  ) |>
+  addScaleBar(position = "bottomright")
+```
+
+The map displays `r scales::comma(nrow(map_df))` restaurants; `r nrow(latest_df) - nrow(map_df)` latest records were excluded for missing or out-of-range coordinates. The bounding box is a plausibility check, not a borough-boundary validation.
+
+## Results
+
+```{r result-values, include=FALSE}
+critical_high = borough_summary |> slice_max(critical_pct, n = 1, with_ties = FALSE)
+critical_low = borough_summary |> slice_min(critical_pct, n = 1, with_ties = FALSE)
+latest_summary = latest_df |>
+  group_by(boro) |>
+  summarise(inspections = n(), median_score = median(score),
+            critical_pct = 100 * mean(any_critical), .groups = "drop")
+```
+
+Median scores were `r median(borough_summary$median_score)` in all five boroughs, with substantial overlap in their distributions. The percentage of inspections with at least one recorded critical violation was highest in `r critical_high$boro` (`r round(critical_high$critical_pct, 1)`%) and lowest in `r critical_low$boro` (`r round(critical_low$critical_pct, 1)`%), a difference of `r round(critical_high$critical_pct - critical_low$critical_pct, 1)` percentage points. Recorded A grades accounted for `r round(min(borough_summary$grade_a_pct), 1)`%–`r round(max(borough_summary$grade_a_pct), 1)`% of the common cohort across boroughs. These are descriptive differences and do not establish differences in underlying foodborne illness risk.
+
+The high-score share (score ≥28) ranged from `r sprintf("%.1f", min(score_detail$high_score_pct))`% in Staten Island to `r sprintf("%.1f", max(score_detail$high_score_pct))`% in Queens. Thus, differences were more apparent in the upper score distribution than in the shared median.
+
+As a sensitivity analysis, retaining only the latest included inspection per restaurant gives each restaurant one observation:
+
+```{r latest-inspection-sensitivity}
+knitr::kable(
+  latest_summary, digits = 1,
+  col.names = c("Borough", "Restaurants", "Median score", "Any critical (%)")
+)
+```
+
+With one observation per restaurant, median scores were `r median(latest_summary$median_score)` in all five boroughs. Critical violation rates ranged from `r round(min(latest_summary$critical_pct), 1)`% to `r round(max(latest_summary$critical_pct), 1)`%; Staten Island, rather than Queens, had the highest rate. Borough rankings therefore depend on how repeated inspections are handled.
+
+## Limitations
+
+Restaurants can contribute repeated inspections, and poorer outcomes may trigger more frequent visits; records are not independent and the main analysis weights frequently inspected restaurants more heavily. Borough differences may reflect cuisine, inspection type, timing, and restaurant mix. We report descriptive summaries without independence-based tests. ACTION is unavailable, so full official gradability cannot be verified; the team should retain ACTION in a future cleaned dataset. Missing grades and scores are not necessarily random. Critical counts reflect recorded citations and the cleaning rule treats missing critical flags as noncritical. The source covers active establishments, removes closed businesses, and can revise scores and violations after adjudication; this snapshot is not a complete historical census. The map is descriptive and does not estimate neighborhood risk.
+
+## Sources
+
+- [NYC Department of City Planning borough boundaries (26c)](https://data.cityofnewyork.us/d/gthc-hcne). The local display file was simplified with a 100-foot tolerance in EPSG:2263, then transformed to WGS84; it is not used for spatial classification.
+
+- [DOHMH inspection dataset and attached data dictionary](https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data).
+
+- [DOHMH guidance: identifying gradable inspections and interpreting grades](https://data.cityofnewyork.us/api/views/43nn-pn8j/files/0658bb14-1b0a-4fc6-b389-d42ae6e9d3be?download=true).
+
+- [P8105 final project](https://p8105.com/final_project.html) and [style rubric](https://p8105.com/homework_style_rubric.html).
