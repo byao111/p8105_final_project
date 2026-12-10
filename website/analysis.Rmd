@@ -65,6 +65,19 @@ Users can explore restaurant locations across NYC's five boroughs and view indiv
         title="Interactive NYC Restaurant Inspection Map">
 </iframe>
 
+<p>
+  For detailed methods, additional results, and
+  sensitivity analyses, see the complete borough report.
+</p>
+
+<p>
+  <a href="assets/borough_analysis.html"
+     target="_blank"
+     rel="noopener">
+    View Full Borough Analysis
+  </a>
+</p>
+
 ## Cuisine Differences
 
 We examined restaurant inspection outcomes across the ten most common cuisine categories in the analysis, 
@@ -72,10 +85,9 @@ comparing inspection scores, recorded grade distributions, and geographic patter
 
 ### Inspection Scores by Cuisine
 
-Inspection score distributions varied across cuisine types. 
-Coffee/Tea and American restaurants generally showed lower inspection scores, 
-while Chinese and Latin American restaurants had higher median scores and wider distributions. 
-These descriptive differences do not establish that cuisine type itself causes poorer inspection outcomes.
+Among the ten selected cuisine categories, Coffee/Tea and American restaurants had the lowest median 
+inspection scores (12), while Chinese and Latin American restaurants had the highest (17). 
+The remaining six categories had median scores of 13.
 
 <img src="assets/cuisine_score.png"
      alt="Inspection score distributions across cuisine types"
@@ -93,13 +105,27 @@ Latin American (45.8%) and Chinese restaurants (46.2%) had the lowest proportion
 
 ### Borough and Cuisine Patterns
 
-The heatmap illustrates differences in mean inspection scores across cuisine types and boroughs. 
-Coffee/Tea restaurants generally had lower mean scores, 
-while Chinese and Latin American restaurants tended to have higher mean scores in several boroughs.
+The heatmap shows that inspection score differences across cuisine types were not consistent across boroughs.
+Coffee/Tea restaurants generally had lower mean scores, while Chinese restaurants had mean scores 
+of 23.8 in Manhattan and 23.9 in Queens. Latin American restaurants in Staten Island had the highest mean score
+(24.4), but this estimate was based on only 26 inspections.
 
 <img src="assets/cuisine_heatmap.png"
      alt="Mean inspection scores by borough and cuisine"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+<p>
+  For detailed comparisons and additional results,
+  see the complete cuisine analysis.
+</p>
+
+<p>
+  <a href="assets/cuisine_analysis.html"
+     target="_blank"
+     rel="noopener">
+    View Full Cuisine Analysis
+  </a>
+</p>
 
 ## Violation Patterns and Severity
 
@@ -138,6 +164,55 @@ while a smaller proportion had multiple critical violations.
      alt="Number of critical violations per restaurant inspection"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
+<p>
+  For detailed statistical summaries and additional
+  results, see the complete violation analysis.
+</p>
+
+<p>
+  <a href="assets/violation_analysis.html"
+     target="_blank"
+     rel="noopener">
+    View Full Violation Analysis
+  </a>
+</p>
+
 ## Interpretation and Limitations
 
+### Overall Interpretation
 
+Our analyses identified differences in restaurant inspection outcomes across NYC boroughs and cuisine types, 
+as well as common patterns in food safety violations.
+
+Although all five boroughs had the same median inspection score of 13, 
+differences were more apparent in the upper score distributions. 
+Inspection scores and recorded grade distributions also varied across cuisine categories, 
+with some differences across boroughs. In addition, facility maintenance, pest control, 
+and contamination prevention were among the most frequently recorded violation types.
+
+Overall, these findings highlight geographic and cuisine-related variation in inspection outcomes 
+and identify recurring areas of food safety concern. 
+However, they do not directly measure foodborne illness risk.
+
+### Limitations
+
+Several limitations should be considered when interpreting our findings.
+
+First, restaurants may contribute multiple inspections, and establishments with poorer outcomes 
+may be inspected more frequently. A sensitivity analysis retaining only the latest eligible inspection 
+per restaurant changed some borough-level comparisons, indicating that repeated inspections may influence the results.
+
+Second, the analyses used different samples. The borough and cuisine analyses were based on 
+65,190 selected inspections, while the violation analysis included 78,755 inspections and 246,716 violation records.
+Therefore, percentages across these analyses are not directly comparable.
+
+Third, missing or pending grades should not be interpreted as poor inspection outcomes, 
+since grade availability depends partly on the inspection process. 
+The cleaned dataset also lacked the ACTION variable needed to fully verify official grading eligibility.
+
+Finally, cuisine categories were based on restaurant-reported classifications, 
+and differences may reflect inspection types, timing, or other restaurant characteristics. 
+The dataset includes active establishments rather than a complete historical record, and 2026 data are incomplete.
+
+These analyses are descriptive and cannot establish causal relationships or determine 
+whether actual foodborne illness risks differ across boroughs or cuisine types.

@@ -323,13 +323,13 @@ div.tocify {
   <a href="index.html">Home</a>
 </li>
 <li>
-  <a href="about.html">About</a>
-</li>
-<li>
   <a href="analysis.html">Analysis</a>
 </li>
 <li>
   <a href="report.html">Full Report</a>
+</li>
+<li>
+  <a href="Team_and_Credits.html">Team &amp; Credits</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
@@ -407,6 +407,15 @@ can explore restaurant locations across NYC’s five boroughs and view
 individual inspection details.</p>
 <iframe src="assets/borough_map.html" width="100%" height="600" style="border:0;display:block;margin:0 auto 35px;" title="Interactive NYC Restaurant Inspection Map">
 </iframe>
+<p>
+For detailed methods, additional results, and sensitivity analyses, see
+the complete borough report.
+</p>
+<p>
+<a href="assets/borough_analysis.html"
+     target="_blank"
+     rel="noopener"> View Full Borough Analysis </a>
+</p>
 </div>
 </div>
 <div id="cuisine-differences" class="section level2">
@@ -416,12 +425,10 @@ cuisine categories in the analysis, comparing inspection scores,
 recorded grade distributions, and geographic patterns.</p>
 <div id="inspection-scores-by-cuisine" class="section level3">
 <h3>Inspection Scores by Cuisine</h3>
-<p>Inspection score distributions varied across cuisine types.
-Coffee/Tea and American restaurants generally showed lower inspection
-scores, while Chinese and Latin American restaurants had higher median
-scores and wider distributions. These descriptive differences do not
-establish that cuisine type itself causes poorer inspection
-outcomes.</p>
+<p>Among the ten selected cuisine categories, Coffee/Tea and American
+restaurants had the lowest median inspection scores (12), while Chinese
+and Latin American restaurants had the highest (17). The remaining six
+categories had median scores of 13.</p>
 <p><img src="assets/cuisine_score.png"
      alt="Inspection score distributions across cuisine types"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
@@ -439,13 +446,24 @@ proportions among the ten categories shown.</p>
 </div>
 <div id="borough-and-cuisine-patterns" class="section level3">
 <h3>Borough and Cuisine Patterns</h3>
-<p>The heatmap illustrates differences in mean inspection scores across
-cuisine types and boroughs. Coffee/Tea restaurants generally had lower
-mean scores, while Chinese and Latin American restaurants tended to have
-higher mean scores in several boroughs.</p>
+<p>The heatmap shows that inspection score differences across cuisine
+types were not consistent across boroughs. Coffee/Tea restaurants
+generally had lower mean scores, while Chinese restaurants had mean
+scores of 23.8 in Manhattan and 23.9 in Queens. Latin American
+restaurants in Staten Island had the highest mean score (24.4), but this
+estimate was based on only 26 inspections.</p>
 <p><img src="assets/cuisine_heatmap.png"
      alt="Mean inspection scores by borough and cuisine"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+<p>
+For detailed comparisons and additional results, see the complete
+cuisine analysis.
+</p>
+<p>
+<a href="assets/cuisine_analysis.html"
+     target="_blank"
+     rel="noopener"> View Full Cuisine Analysis </a>
+</p>
 </div>
 </div>
 <div id="violation-patterns-and-severity" class="section level2">
@@ -485,10 +503,62 @@ had multiple critical violations.</p>
 <p><img src="assets/violation_critical.png"
      alt="Number of critical violations per restaurant inspection"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+<p>
+For detailed statistical summaries and additional results, see the
+complete violation analysis.
+</p>
+<p>
+<a href="assets/violation_analysis.html"
+     target="_blank"
+     rel="noopener"> View Full Violation Analysis </a>
+</p>
 </div>
 </div>
 <div id="interpretation-and-limitations" class="section level2">
 <h2>Interpretation and Limitations</h2>
+<div id="overall-interpretation" class="section level3">
+<h3>Overall Interpretation</h3>
+<p>Our analyses identified differences in restaurant inspection outcomes
+across NYC boroughs and cuisine types, as well as common patterns in
+food safety violations.</p>
+<p>Although all five boroughs had the same median inspection score of
+13, differences were more apparent in the upper score distributions.
+Inspection scores and recorded grade distributions also varied across
+cuisine categories, with some differences across boroughs. In addition,
+facility maintenance, pest control, and contamination prevention were
+among the most frequently recorded violation types.</p>
+<p>Overall, these findings highlight geographic and cuisine-related
+variation in inspection outcomes and identify recurring areas of food
+safety concern. However, they do not directly measure foodborne illness
+risk.</p>
+</div>
+<div id="limitations" class="section level3">
+<h3>Limitations</h3>
+<p>Several limitations should be considered when interpreting our
+findings.</p>
+<p>First, restaurants may contribute multiple inspections, and
+establishments with poorer outcomes may be inspected more frequently. A
+sensitivity analysis retaining only the latest eligible inspection per
+restaurant changed some borough-level comparisons, indicating that
+repeated inspections may influence the results.</p>
+<p>Second, the analyses used different samples. The borough and cuisine
+analyses were based on 65,190 selected inspections, while the violation
+analysis included 78,755 inspections and 246,716 violation records.
+Therefore, percentages across these analyses are not directly
+comparable.</p>
+<p>Third, missing or pending grades should not be interpreted as poor
+inspection outcomes, since grade availability depends partly on the
+inspection process. The cleaned dataset also lacked the ACTION variable
+needed to fully verify official grading eligibility.</p>
+<p>Finally, cuisine categories were based on restaurant-reported
+classifications, and differences may reflect inspection types, timing,
+or other restaurant characteristics. The dataset includes active
+establishments rather than a complete historical record, and 2026 data
+are incomplete.</p>
+<p>These analyses are descriptive and cannot establish causal
+relationships or determine whether actual foodborne illness risks differ
+across boroughs or cuisine types.</p>
+</div>
 </div>
 
 

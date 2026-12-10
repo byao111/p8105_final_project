@@ -1,5 +1,5 @@
 ---
-title: "About the Project"
+title: "Team & Credits"
 output: html_document
 ---
 
@@ -14,10 +14,6 @@ output: html_document
 - **Zimu Guan (zg2627) – Violation Analysis:** Examined violation patterns and severity, conducted statistical analyses, and interpreted results.
 
 - **Yifan Wan (yw4657) – Website & Presentation:** Developed the project website and produced the two-minute screencast.
-
-
-
-*Name, UNI, main contribution...*
 
 ## Project Repository
 

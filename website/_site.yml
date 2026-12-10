@@ -5,12 +5,12 @@ navbar:
   left:
     - text: "Home"
       href: index.html
-    - text: "About"
-      href: about.html
     - text: "Analysis"
       href: analysis.html
     - text: "Full Report"
       href: report.html
+    - text: "Team & Credits"
+      href: Team_and_Credits.html
 
   right:
     - text: "GitHub"

@@ -20,16 +20,27 @@ Our analyses focus on *inspection outcomes*, not measured cases of foodborne ill
 
 Our data come from the [DOHMH New York City Restaurant Inspection Results](https://data.cityofnewyork.us/d/43nn-pn8j) dataset available through NYC Open Data. The current group analyses focus on inspection records dated 2024–2026 and use cleaned inspection-level and violation-level datasets.
 
-## Explore the Project
-
-- [Analysis and visualizations](analysis.html)
-- [Full project report](report.html)
-- [Research team and contributions](about.html)
-- [Source code on GitHub](https://github.com/byao111/p8105_final_project)
-
 ## Key Findings
 
-*verified findings here*
+**Geographic Differences**
+
+All five boroughs had a median inspection score of 13, but Queens had the highest proportion of inspections with scores of 28 or higher (22.3%), compared with 14.0% in Staten Island.
+
+[Explore Borough Analysis](analysis.html#borough-differences)
+
+**Cuisine-Related Patterns**
+
+Among the ten selected cuisine categories, Coffee/Tea and American restaurants had the lowest median inspection scores (12), while Chinese and Latin American restaurants had the highest (17).
+
+[Explore Cuisine Analysis](analysis.html#cuisine-differences)
+
+**Common Food Safety Violations**
+
+Non-food-contact surface maintenance (10F) was the most frequently recorded violation, with 35,172 occurrences, followed by pest harborage conditions (08A).
+
+[Explore Violation Analysis](analysis.html#violation-patterns-and-severity)
+
+*These findings are descriptive and do not establish differences in actual foodborne illness risk.*
 
 ## Two-Minute Screencast
 

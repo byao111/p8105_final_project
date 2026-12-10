@@ -1,51 +1,34 @@
 ---
 title: "Final Project Report"
-subtitle: "Beyond the Grade: Exploring Food Safety Disparities Across New York City Restaurants"
-output: html_document
+output:
+  html_document:
+    toc: false
+    toc_float: false
 ---
 
-**Group members:** *names and UNIs.*
+## Beyond the Grade: Exploring Food Safety Disparities Across New York City Restaurants
 
-## Motivation
+You can read the complete report below or download the PDF for offline viewing.
 
-Food safety inspections are essential for protecting public health and reducing foodborne illness risks. However, inspection outcomes may vary across geographic locations and restaurant characteristics in a diverse city like New York City. Using publicly available NYC DOHMH data, this project examines differences in inspection scores, grades, and violation patterns across boroughs and cuisine types.
+<a href="assets/p8105_final_report.pdf"
+   target="_blank"
+   rel="noopener"
+   class="btn btn-primary">
+   Open Full Report (PDF)
+</a>
 
-## Related Work
+<a href="assets/p8105_final_report.pdf"
+   download
+   class="btn btn-default">
+   Download PDF
+</a>
 
-*background literature and sources*
-
-## Initial Questions
-
-*initially proposed questions and any changes during the analysis*
-
-## Data
-
-*Describe the data source here*
-
-[View data-cleaning source](https://github.com/byao111/p8105_final_project/blob/main/data_cleaning.Rmd)
-
-## Exploratory Analysis
-
-### Borough Differences
-
-*methods, selected results, visualizations, and interpretations.*
-
-### Cuisine Differences
-
-*methods, selected results, visualizations, and interpretations.*
-
-### Violation Patterns and Severity
-
-*methods, selected results, visualizations, and interpretations.*
-
-## Additional Analysis
-
-*statistical tests or regression methods if performed*
-
-## Discussion
-
-*most important findings across sections, include limitations*
-
-## References
-
-*sources and citation links*
+<div style="margin-top:25px; margin-bottom:30px;">
+  <iframe
+    src="assets/p8105_final_report.pdf"
+    title="Final Project Report PDF"
+    width="100%"
+    height="1000px"
+    style="border:1px solid #dddddd; border-radius:6px;">
+  </iframe>
+</div>
