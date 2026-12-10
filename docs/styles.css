@@ -1,0 +1,8 @@
+body { font-size: 16px; line-height: 1.7; }
+.main-container { max-width: 1080px; }
+h1, h2, h3 { font-weight: 650; }
+h1 { margin-top: 1.25rem; }
+h2 { margin-top: 2rem; }
+a { overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+iframe { max-width: 100%; }

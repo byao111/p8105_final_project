@@ -1,0 +1,35 @@
+---
+title: "Analysis and Visualizations"
+output: html_document
+---
+
+This page presents a short, nontechnical summary of the team's three analysis areas. For full methods, sample definitions, tables, and limitations, see the [Full Report](report.html).
+
+## Borough Differences
+
+Compare the five boroughs using scored-inspection distributions, recorded grade statuses, and inspections with at least one recorded critical violation.
+
+*figures and interpretation here*
+
+[View borough analysis source](https://github.com/byao111/p8105_final_project/blob/main/borough_analysis.Rmd)
+
+## Cuisine Differences
+
+Compare selected cuisine types using inspection scores, recorded grades, and a borough-by-cuisine heatmap.
+
+*figures and interpretation here*
+
+[View cuisine analysis source](https://github.com/byao111/p8105_final_project/blob/main/cuisine_analysis.Rmd)
+
+## Violation Patterns and Severity
+
+Explore frequently recorded violation codes, critical versus noncritical flags, and inspection-level counts of critical violations.
+
+*figures and interpretation here*
+
+[View violation analysis source](https://github.com/byao111/p8105_final_project/blob/main/violation_analysis.Rmd)
+
+## Interactive Map
+
+*When the borough analyst supplies a stand-alone, self-contained map widget as `website/assets/borough_map.html`, uncomment the HTML below to embed it.*
+

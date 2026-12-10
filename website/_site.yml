@@ -1,0 +1,23 @@
+name: "Beyond the Grade"
+output_dir: "../docs"
+navbar:
+  title: "Beyond the Grade"
+  left:
+    - text: "Home"
+      href: index.html
+    - text: "About"
+      href: about.html
+    - text: "Analysis"
+      href: analysis.html
+    - text: "Full Report"
+      href: report.html
+
+  right:
+    - text: "GitHub"
+      href: https://github.com/byao111/p8105_final_project
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    css: styles.css

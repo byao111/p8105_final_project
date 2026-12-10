@@ -1,0 +1,37 @@
+---
+title: "Beyond the Grade"
+subtitle: "Exploring Food Safety Disparities Across New York City Restaurants"
+output: html_document
+---
+
+## Project Overview
+
+Food safety inspections help identify hazards that may place restaurant patrons at risk. Using publicly available NYC Department of Health and Mental Hygiene (DOHMH) restaurant inspection data, our team explores differences in inspection outcomes across New York City's five boroughs, cuisine categories, and recorded violation types.
+
+Our analyses focus on *inspection outcomes*, not measured cases of foodborne illness. Higher inspection scores represent more violation points (i.e., poorer inspection outcomes).
+
+## Research Questions
+
+1. How do inspection scores, recorded grades, and critical violation rates vary across NYC's five boroughs?
+2. How do inspection scores and recorded grade distributions differ across cuisine categories, including differences by borough?
+3. Which violation types are most frequently recorded, and what patterns appear in their reported severity?
+
+## Data Source
+
+Our data come from the [DOHMH New York City Restaurant Inspection Results](https://data.cityofnewyork.us/d/43nn-pn8j) dataset available through NYC Open Data. The current group analyses focus on inspection records dated 2024–2026 and use cleaned inspection-level and violation-level datasets.
+
+## Explore the Project
+
+- [Analysis and visualizations](analysis.html)
+- [Full project report](report.html)
+- [Research team and contributions](about.html)
+- [Source code on GitHub](https://github.com/byao111/p8105_final_project)
+
+## Key Findings
+
+*verified findings here*
+
+## Two-Minute Screencast
+
+*video here*
+

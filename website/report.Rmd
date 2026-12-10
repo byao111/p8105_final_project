@@ -1,0 +1,51 @@
+---
+title: "Final Project Report"
+subtitle: "Beyond the Grade: Exploring Food Safety Disparities Across New York City Restaurants"
+output: html_document
+---
+
+**Group members:** *names and UNIs.*
+
+## Motivation
+
+Food safety inspections are essential for protecting public health and reducing foodborne illness risks. However, inspection outcomes may vary across geographic locations and restaurant characteristics in a diverse city like New York City. Using publicly available NYC DOHMH data, this project examines differences in inspection scores, grades, and violation patterns across boroughs and cuisine types.
+
+## Related Work
+
+*background literature and sources*
+
+## Initial Questions
+
+*initially proposed questions and any changes during the analysis*
+
+## Data
+
+*Describe the data source here*
+
+[View data-cleaning source](https://github.com/byao111/p8105_final_project/blob/main/data_cleaning.Rmd)
+
+## Exploratory Analysis
+
+### Borough Differences
+
+*methods, selected results, visualizations, and interpretations.*
+
+### Cuisine Differences
+
+*methods, selected results, visualizations, and interpretations.*
+
+### Violation Patterns and Severity
+
+*methods, selected results, visualizations, and interpretations.*
+
+## Additional Analysis
+
+*statistical tests or regression methods if performed*
+
+## Discussion
+
+*most important findings across sections, include limitations*
+
+## References
+
+*sources and citation links*

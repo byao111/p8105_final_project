@@ -1,0 +1,16 @@
+---
+title: "About the Project"
+output: html_document
+---
+
+## The Team
+
+*Name, UNI, main contribution...*
+
+## Project Repository
+
+Our source code and analysis documents are available in the [GitHub repository](https://github.com/byao111/p8105_final_project).
+
+## Data Acknowledgment
+
+Restaurant inspection data are provided through [NYC Open Data](https://data.cityofnewyork.us/d/43nn-pn8j) by the NYC Department of Health and Mental Hygiene.
