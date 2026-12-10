@@ -3,15 +3,70 @@ title: "Analysis and Visualizations"
 output: html_document
 ---
 
-This page presents a short, nontechnical summary of the team's three analysis areas. For full methods, sample definitions, tables, and limitations, see the [Full Report](report.html).
+This page presents a short, nontechnical summary of the team's three analysis areas. 
+For full methods, sample definitions, tables, and limitations, see the [Full Report](report.html).
 
 ## Borough Differences
 
-Compare the five boroughs using scored-inspection distributions, recorded grade statuses, and inspections with at least one recorded critical violation.
+We compared restaurant inspection outcomes across the five NYC boroughs using 65,190 inspections 
+from 26,666 restaurants. These are potentially gradable inspection types, 
+but the cleaned dataset does not contain all fields required to verify official gradability.
 
-*figures and interpretation here*
+### Inspection Score Distribution
 
-[View borough analysis source](https://github.com/byao111/p8105_final_project/blob/main/borough_analysis.Rmd)
+Median inspection scores were 13 across all five boroughs, although the distributions 
+differed in the upper quartiles. Lower scores indicate fewer recorded violation points.
+
+<img src="assets/borough_score_boxplot.png"
+     alt="Inspection score distribution across boroughs"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### High-Score Inspections
+
+The share of inspections with a score of at least 28 was highest in Queens (22.3%) 
+and lowest in Staten Island (14.0%), highlighting differences not captured by the common median. 
+These score bands are not inferred letter grades.
+
+<img src="assets/borough_high_score.png"
+     alt="Share of inspections with scores of at least 28 by borough"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Recorded Grades
+
+Recorded A grades ranged from 53.7% to 59.1% of included inspections across boroughs. 
+These denominators include missing and pending grades, so the chart does not represent 
+the distribution of currently posted restaurant grades.
+
+<img src="assets/borough_grade.png"
+     alt="Recorded grade distribution across NYC boroughs"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Critical Violations
+
+The proportion of inspections with at least one recorded critical violation ranged 
+from 88.3% in Brooklyn to 91.2% in Queens. This describes inspections, 
+not the proportion of restaurants or foodborne illness incidence.
+
+<img src="assets/borough_critical.png"
+     alt="Percentage of inspections with at least one critical violation by borough"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Interactive Restaurant Map
+
+This map displays the latest included inspection per restaurant (26,158 locations). 
+Points are colored by inspection score bands, rather than letter grades. 
+The map is descriptive and does not measure neighborhood food safety risk.
+
+<iframe src="assets/borough_map.html"
+        width="100%"
+        height="600"
+        style="border:0;display:block;margin:0 auto 35px;"
+        title="Interactive NYC Restaurant Inspection Map">
+</iframe>
+
+*Note: Findings are descriptive. Restaurants may appear in multiple inspections, 
+and the results depend on how repeat observations are handled. 
+See the Full Report for the sensitivity analysis and limitations.*
 
 ## Cuisine Differences
 
@@ -23,7 +78,8 @@ Compare selected cuisine types using inspection scores, recorded grades, and a b
 
 ## Violation Patterns and Severity
 
-Explore frequently recorded violation codes, critical versus noncritical flags, and inspection-level counts of critical violations.
+Explore frequently recorded violation codes, critical versus noncritical flags, 
+and inspection-level counts of critical violations.
 
 *figures and interpretation here*
 
@@ -31,5 +87,5 @@ Explore frequently recorded violation codes, critical versus noncritical flags, 
 
 ## Interactive Map
 
-*When the borough analyst supplies a stand-alone, self-contained map widget as `website/assets/borough_map.html`, uncomment the HTML below to embed it.*
+
 

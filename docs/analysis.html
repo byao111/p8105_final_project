@@ -355,13 +355,62 @@ analysis areas. For full methods, sample definitions, tables, and
 limitations, see the <a href="report.html">Full Report</a>.</p>
 <div id="borough-differences" class="section level2">
 <h2>Borough Differences</h2>
-<p>Compare the five boroughs using scored-inspection distributions,
-recorded grade statuses, and inspections with at least one recorded
-critical violation.</p>
-<p><em>figures and interpretation here</em></p>
-<p><a
-href="https://github.com/byao111/p8105_final_project/blob/main/borough_analysis.Rmd">View
-borough analysis source</a></p>
+<p>We compared restaurant inspection outcomes across the five NYC
+boroughs using 65,190 inspections from 26,666 restaurants. These are
+potentially gradable inspection types, but the cleaned dataset does not
+contain all fields required to verify official gradability.</p>
+<div id="inspection-score-distribution" class="section level3">
+<h3>Inspection Score Distribution</h3>
+<p>Median inspection scores were 13 across all five boroughs, although
+the distributions differed in the upper quartiles. Lower scores indicate
+fewer recorded violation points.</p>
+<p><img src="assets/borough_score_boxplot.png"
+     alt="Inspection score distribution across boroughs"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+</div>
+<div id="high-score-inspections" class="section level3">
+<h3>High-Score Inspections</h3>
+<p>The share of inspections with a score of at least 28 was highest in
+Queens (22.3%) and lowest in Staten Island (14.0%), highlighting
+differences not captured by the common median. These score bands are not
+inferred letter grades.</p>
+<p><img src="assets/borough_high_score.png"
+     alt="Share of inspections with scores of at least 28 by borough"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+</div>
+<div id="recorded-grades" class="section level3">
+<h3>Recorded Grades</h3>
+<p>Recorded A grades ranged from 53.7% to 59.1% of included inspections
+across boroughs. These denominators include missing and pending grades,
+so the chart does not represent the distribution of currently posted
+restaurant grades.</p>
+<p><img src="assets/borough_grade.png"
+     alt="Recorded grade distribution across NYC boroughs"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+</div>
+<div id="critical-violations" class="section level3">
+<h3>Critical Violations</h3>
+<p>The proportion of inspections with at least one recorded critical
+violation ranged from 88.3% in Brooklyn to 91.2% in Queens. This
+describes inspections, not the proportion of restaurants or foodborne
+illness incidence.</p>
+<p><img src="assets/borough_critical.png"
+     alt="Percentage of inspections with at least one critical violation by borough"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;"></p>
+</div>
+<div id="interactive-restaurant-map" class="section level3">
+<h3>Interactive Restaurant Map</h3>
+<p>This map displays the latest included inspection per restaurant
+(26,158 locations). Points are colored by inspection score bands, rather
+than letter grades. The map is descriptive and does not measure
+neighborhood food safety risk.</p>
+<iframe src="assets/borough_map.html" width="100%" height="600" style="border:0;display:block;margin:0 auto 35px;" title="Interactive NYC Restaurant Inspection Map">
+</iframe>
+<p><em>Note: Findings are descriptive. Restaurants may appear in
+multiple inspections, and the results depend on how repeat observations
+are handled. See the Full Report for the sensitivity analysis and
+limitations.</em></p>
+</div>
 </div>
 <div id="cuisine-differences" class="section level2">
 <h2>Cuisine Differences</h2>
@@ -384,9 +433,6 @@ violation analysis source</a></p>
 </div>
 <div id="interactive-map" class="section level2">
 <h2>Interactive Map</h2>
-<p><em>When the borough analyst supplies a stand-alone, self-contained
-map widget as <code>website/assets/borough_map.html</code>, uncomment
-the HTML below to embed it.</em></p>
 </div>
 
 
