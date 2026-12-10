@@ -5,6 +5,18 @@ output: html_document
 
 ## The Team
 
+- **Jinghao Zhang (jz4026) – Data Preparation & Report Background:** Cleaned and organized datasets, conducted descriptive analyses, and wrote the background and data sections of the report.
+
+- **Zheming Bao (zb2367) – Borough Analysis:** Analyzed geographic differences in inspection outcomes and created visualizations and interactive maps.
+
+- **Bowen Yao (by2421) – Cuisine Analysis:** Compared inspection outcomes across cuisine types and boroughs, and developed visualizations and heatmaps.
+
+- **Zimu Guan (zg2627) – Violation Analysis:** Examined violation patterns and severity, conducted statistical analyses, and interpreted results.
+
+- **Yifan Wan (yw4657) – Website & Presentation:** Developed the project website and produced the two-minute screencast.
+
+
+
 *Name, UNI, main contribution...*
 
 ## Project Repository
