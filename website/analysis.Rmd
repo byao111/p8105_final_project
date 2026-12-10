@@ -3,19 +3,20 @@ title: "Analysis and Visualizations"
 output: html_document
 ---
 
-This page presents a short, nontechnical summary of the team's three analysis areas. 
-For full methods, sample definitions, tables, and limitations, see the [Full Report](report.html).
+This page presents the key findings from our analyses of restaurant inspection outcomes across New York City. 
+We focus on geographic differences, cuisine-related patterns, and food safety violations. 
+For detailed methods and additional results, see the [Full Report](report.html).
 
 ## Borough Differences
 
-We compared restaurant inspection outcomes across the five NYC boroughs using 65,190 inspections 
-from 26,666 restaurants. These are potentially gradable inspection types, 
-but the cleaned dataset does not contain all fields required to verify official gradability.
+We compared inspection outcomes across NYC's five boroughs using 65,190 inspections from 26,666 restaurants. 
+Our analysis focused on inspection scores, recorded grades, and critical violations.
 
 ### Inspection Score Distribution
 
-Median inspection scores were 13 across all five boroughs, although the distributions 
-differed in the upper quartiles. Lower scores indicate fewer recorded violation points.
+All five boroughs had a median inspection score of 13, but their score distributions differed, 
+particularly in the upper quartiles. Queens showed a wider upper score distribution than the other boroughs. 
+Lower scores indicate fewer recorded violation points.
 
 <img src="assets/borough_score_boxplot.png"
      alt="Inspection score distribution across boroughs"
@@ -23,39 +24,39 @@ differed in the upper quartiles. Lower scores indicate fewer recorded violation 
 
 ### High-Score Inspections
 
-The share of inspections with a score of at least 28 was highest in Queens (22.3%) 
-and lowest in Staten Island (14.0%), highlighting differences not captured by the common median. 
-These score bands are not inferred letter grades.
+Although median scores were identical across boroughs, 
+the proportion of inspections with scores of 28 or higher varied. 
+Queens had the highest proportion (22.3%), while Staten Island had the lowest (14.0%), 
+highlighting differences not captured by the median alone.
 
 <img src="assets/borough_high_score.png"
-     alt="Share of inspections with scores of at least 28 by borough"
+     alt="Share of inspections with scores of at least 28"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
-### Recorded Grades
+### Recorded Grade Distributions
 
-Recorded A grades ranged from 53.7% to 59.1% of included inspections across boroughs. 
-These denominators include missing and pending grades, so the chart does not represent 
-the distribution of currently posted restaurant grades.
+The proportion of inspections with a recorded A grade ranged from 53.7% in Queens to 59.1% in Manhattan. 
+These percentages include inspections with pending or missing grades in the denominator 
+and do not represent the distribution of currently posted restaurant grades.
 
 <img src="assets/borough_grade.png"
-     alt="Recorded grade distribution across NYC boroughs"
+     alt="Recorded grade distribution across boroughs"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
 ### Critical Violations
 
-The proportion of inspections with at least one recorded critical violation ranged 
-from 88.3% in Brooklyn to 91.2% in Queens. This describes inspections, 
-not the proportion of restaurants or foodborne illness incidence.
+Queens had the highest proportion of inspections with at least one recorded critical violation (91.2%), 
+while Brooklyn had the lowest (88.3%). Overall, differences across boroughs were relatively small.
 
 <img src="assets/borough_critical.png"
-     alt="Percentage of inspections with at least one critical violation by borough"
+     alt="Critical violation rates across boroughs"
      style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
 ### Interactive Restaurant Map
 
-This map displays the latest included inspection per restaurant (26,158 locations). 
-Points are colored by inspection score bands, rather than letter grades. 
-The map is descriptive and does not measure neighborhood food safety risk.
+The interactive map displays the latest included inspection for each restaurant, 
+with colors representing inspection score categories. 
+Users can explore restaurant locations across NYC's five boroughs and view individual inspection details.
 
 <iframe src="assets/borough_map.html"
         width="100%"
@@ -64,28 +65,79 @@ The map is descriptive and does not measure neighborhood food safety risk.
         title="Interactive NYC Restaurant Inspection Map">
 </iframe>
 
-*Note: Findings are descriptive. Restaurants may appear in multiple inspections, 
-and the results depend on how repeat observations are handled. 
-See the Full Report for the sensitivity analysis and limitations.*
-
 ## Cuisine Differences
 
-Compare selected cuisine types using inspection scores, recorded grades, and a borough-by-cuisine heatmap.
+We examined restaurant inspection outcomes across the ten most common cuisine categories in the analysis, 
+comparing inspection scores, recorded grade distributions, and geographic patterns.
 
-*figures and interpretation here*
+### Inspection Scores by Cuisine
 
-[View cuisine analysis source](https://github.com/byao111/p8105_final_project/blob/main/cuisine_analysis.Rmd)
+Inspection score distributions varied across cuisine types. 
+Coffee/Tea and American restaurants generally showed lower inspection scores, 
+while Chinese and Latin American restaurants had higher median scores and wider distributions. 
+These descriptive differences do not establish that cuisine type itself causes poorer inspection outcomes.
+
+<img src="assets/cuisine_score.png"
+     alt="Inspection score distributions across cuisine types"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Recorded Grades by Cuisine
+
+The proportion of inspections with a recorded A grade varied considerably across cuisine categories. 
+Coffee/Tea had the highest proportion (67.4%), followed by American restaurants (62.8%). 
+Latin American (45.8%) and Chinese restaurants (46.2%) had the lowest proportions among the ten categories shown.
+
+<img src="assets/cuisine_grade.png"
+     alt="Recorded grade distributions across cuisine types"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Borough and Cuisine Patterns
+
+The heatmap illustrates differences in mean inspection scores across cuisine types and boroughs. 
+Coffee/Tea restaurants generally had lower mean scores, 
+while Chinese and Latin American restaurants tended to have higher mean scores in several boroughs.
+
+<img src="assets/cuisine_heatmap.png"
+     alt="Mean inspection scores by borough and cuisine"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
 ## Violation Patterns and Severity
 
-Explore frequently recorded violation codes, critical versus noncritical flags, 
-and inspection-level counts of critical violations.
+We examined 246,716 recorded violations from NYC restaurant inspections during 2024–2026 
+to identify common violation types, their severity, and the distribution of critical violations across inspections.
 
-*figures and interpretation here*
+### Most Common Violations
 
-[View violation analysis source](https://github.com/byao111/p8105_final_project/blob/main/violation_analysis.Rmd)
+Non-food-contact surface maintenance (violation code 10F) was the most frequently recorded violation, 
+with 35,172 records, followed by pest harborage conditions (08A). 
+Other common violations included contamination protection, plumbing and drainage issues, 
+and improper food holding temperatures.
 
-## Interactive Map
+<img src="assets/violation_top10.png"
+     alt="Top 10 most common restaurant violations in NYC"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
 
+### Violation Severity
+
+Among 246,716 recorded violations, 53.48% were classified as critical, 45.93% as not critical, 
+and 0.59% as not applicable. These findings indicate that slightly more than half of 
+all recorded violation entries were classified as critical.
+
+<img src="assets/violation_severity.png"
+     alt="Distribution of restaurant violation severity"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+### Critical Violations per Inspection
+
+Among 78,755 inspections, 76.66% recorded at least one critical violation. 
+The median number of critical violations was one per inspection, and the distribution was right-skewed. 
+Most inspections recorded relatively few critical violations, 
+while a smaller proportion had multiple critical violations.
+
+<img src="assets/violation_critical.png"
+     alt="Number of critical violations per restaurant inspection"
+     style="display:block;max-width:100%;height:auto;margin:0 auto 35px;">
+
+## Interpretation and Limitations
 
 
